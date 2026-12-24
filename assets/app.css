@@ -1,0 +1,394 @@
+/*
+ * WP Easy — schermata di caricamento.
+ * Foglio di stile autonomo: il tema del sito non viene caricato, quindi qui
+ * c'e' anche il minimo di azzeramento.
+ */
+
+:root {
+	--bg: #f4f5f7;
+	--card: #ffffff;
+	--text: #16181d;
+	--muted: #6b7280;
+	--border: #e3e5ea;
+	--accent: #065BF8;
+	--accent-text: #ffffff;
+	--danger: #b3261e;
+	--ok: #1d7a4c;
+	--radius: 14px;
+	--tabbar-h: 64px;
+	--colonna: 560px;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #14161a;
+		--card: #1d2026;
+		--text: #edeef1;
+		--muted: #9aa1ad;
+		--border: #2c3038;
+		--accent: #6FA8FF;
+		--accent-text: #04122E;
+		--danger: #f2b8b5;
+		--ok: #7ddaa8;
+	}
+}
+
+* {
+	box-sizing: border-box;
+	-webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+	font-size: 16px;
+	line-height: 1.45;
+	min-height: 100dvh;
+}
+
+a {
+	color: var(--accent);
+}
+
+.page {
+	max-width: var(--colonna);
+	margin: 0 auto;
+	padding: 16px 16px calc(var(--tabbar-h) + 32px);
+}
+
+.topbar {
+	position: sticky;
+	top: 0;
+	z-index: 5;
+	background: var(--bg);
+	padding: 14px 16px 10px;
+	border-bottom: 1px solid var(--border);
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+
+	/* Come la barra in basso: da computer, senza questo, il titolo resta
+	   appiccicato al bordo sinistro mentre il modulo sta al centro. */
+	max-width: var(--colonna);
+	margin: 0 auto;
+}
+
+.topbar h1 {
+	font-size: 20px;
+	margin: 0;
+	letter-spacing: -0.01em;
+}
+
+.topbar .sub {
+	font-size: 13px;
+	color: var(--muted);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.card {
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 16px;
+	margin-bottom: 14px;
+}
+
+label,
+.label {
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	margin-bottom: 6px;
+}
+
+.hint {
+	font-size: 13px;
+	color: var(--muted);
+	margin: -2px 0 10px;
+}
+
+.muted {
+	color: var(--muted);
+	font-size: 14px;
+	margin-top: 0;
+}
+
+input[type='text'],
+input[type='number'],
+textarea,
+select {
+	width: 100%;
+	font: inherit;
+	color: var(--text);
+	background: var(--bg);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 13px 12px;
+	margin-bottom: 14px;
+	/* 16px minimo: sotto, iOS zooma sul focus. */
+	font-size: 16px;
+}
+
+textarea {
+	min-height: 120px;
+	resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
+.row {
+	display: flex;
+	gap: 12px;
+}
+
+.row > * {
+	flex: 1;
+	min-width: 0;
+}
+
+button,
+.btn {
+	font: inherit;
+	font-weight: 600;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	padding: 14px 16px;
+	min-height: 50px;
+	width: 100%;
+	cursor: pointer;
+	background: var(--accent);
+	color: var(--accent-text);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	text-decoration: none;
+}
+
+button.secondary,
+.btn.secondary {
+	background: transparent;
+	color: var(--text);
+	border-color: var(--border);
+}
+
+.btn.secondary + .btn.secondary {
+	margin-top: 10px;
+}
+
+button:disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+
+.msg {
+	border-radius: 10px;
+	padding: 12px;
+	margin-bottom: 14px;
+	font-size: 14px;
+	border: 1px solid var(--border);
+	background: var(--card);
+}
+
+.msg.error {
+	color: var(--danger);
+	border-color: var(--danger);
+}
+
+.msg.ok {
+	color: var(--ok);
+	border-color: var(--ok);
+}
+
+/* --- foto --- */
+
+.photos:not(:empty) {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.thumb {
+	position: relative;
+	aspect-ratio: 1;
+	border-radius: 10px;
+	overflow: hidden;
+	border: 1px solid var(--border);
+	background: var(--bg);
+}
+
+.thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.thumb .remove {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	width: 30px;
+	height: 30px;
+	min-height: 30px;
+	padding: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.62);
+	color: #fff;
+	font-size: 17px;
+	line-height: 1;
+}
+
+.thumb .badge {
+	position: absolute;
+	left: 4px;
+	bottom: 4px;
+	background: rgba(0, 0, 0, 0.62);
+	color: #fff;
+	font-size: 11px;
+	padding: 2px 6px;
+	border-radius: 6px;
+}
+
+.photo-actions {
+	display: flex;
+	gap: 10px;
+}
+
+/* --- storico --- */
+
+.item {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--border);
+}
+
+.item:last-child {
+	border-bottom: none;
+}
+
+.item img {
+	width: 48px;
+	height: 48px;
+	border-radius: 8px;
+	object-fit: cover;
+	flex: 0 0 auto;
+	background: var(--bg);
+}
+
+.item .body {
+	flex: 1;
+	min-width: 0;
+}
+
+.item .t {
+	font-weight: 600;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.item .m {
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.pill {
+	font-size: 12px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	border: 1px solid var(--border);
+	white-space: nowrap;
+	flex: 0 0 auto;
+}
+
+.pill.publish {
+	color: var(--ok);
+	border-color: var(--ok);
+}
+
+.empty {
+	text-align: center;
+	color: var(--muted);
+	padding: 32px 8px;
+	font-size: 14px;
+}
+
+/* --- barra di navigazione --- */
+
+.tabbar {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+	padding-bottom: env(safe-area-inset-bottom);
+	background: var(--card);
+	border-top: 1px solid var(--border);
+	display: flex;
+	z-index: 10;
+
+	/* Sul telefono e' larga quanto lo schermo e non si nota. Da computer, senza
+	   questo, le tre voci finiscono spalmate agli angoli di uno schermo largo
+	   mentre il modulo resta una colonnina al centro: due elementi che non si
+	   parlano. Cosi' invece la barra sta sotto la colonna, come in un'app. */
+	max-width: var(--colonna);
+	margin: 0 auto;
+	border-left: 1px solid var(--border);
+	border-right: 1px solid var(--border);
+	border-top-left-radius: var(--radius);
+	border-top-right-radius: var(--radius);
+}
+
+.tabbar a {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+	text-decoration: none;
+	color: var(--muted);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.tabbar a.active {
+	color: var(--accent);
+}
+
+.tabbar .ico {
+	font-size: 20px;
+	line-height: 1;
+}
+
+.progress {
+	height: 6px;
+	border-radius: 999px;
+	background: var(--border);
+	overflow: hidden;
+	margin-bottom: 12px;
+}
+
+.progress > span {
+	display: block;
+	width: 0;
+	height: 100%;
+	background: var(--accent);
+	transition: width 0.25s ease;
+}

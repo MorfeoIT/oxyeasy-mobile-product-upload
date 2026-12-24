@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!--
+	Pagina di prova per lavorare su assets/app.css e assets/app.js senza avere
+	un WordPress a portata di mano. Ricalca la struttura di templates/screen.php:
+	se lì cambiano gli id o le classi, vanno cambiati anche qui.
+
+	Non finisce nello zip del plugin (vedi build.ps1). Le chiamate REST falliscono
+	di proposito: serve a vedere l'interfaccia e la compressione delle foto.
+
+	Si apre con:  python -m http.server 3010   (dalla cartella del plugin)
+	poi http://localhost:3010/dev-mock.html
+-->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="assets/app.css">
+<title>WP Easy — prova</title>
+</head>
+<body>
+
+<header class="topbar">
+	<h1 id="screen-title">Nuovo articolo</h1>
+	<span class="sub">negoziodiprova.it</span>
+</header>
+
+<main class="page">
+	<section id="view-carica">
+		<div id="feedback" hidden></div>
+		<form id="upload-form">
+			<div class="card">
+				<span class="label">Foto</span>
+				<p class="hint">La prima foto è la copertina. Vengono alleggerite sul telefono prima di partire.</p>
+				<div class="photos" id="photos"></div>
+				<div class="photo-actions" id="photo-actions">
+					<button type="button" class="secondary" id="btn-camera">Scatta foto</button>
+					<button type="button" class="secondary" id="btn-gallery">Dalla galleria</button>
+				</div>
+				<p class="hint" id="photo-info" hidden></p>
+				<input type="file" id="input-camera" accept="image/*" capture="environment" hidden>
+				<input type="file" id="input-gallery" accept="image/*" multiple hidden>
+			</div>
+
+			<div class="card">
+				<label for="title">Titolo</label>
+				<input type="text" id="title" name="title" required>
+				<label for="description">Descrizione</label>
+				<textarea id="description" name="description"></textarea>
+				<div class="row">
+					<div>
+						<label for="price">Prezzo (€)</label>
+						<input type="text" id="price" name="price" inputmode="decimal" placeholder="0,00" required>
+					</div>
+					<div>
+						<label for="quantity">Quantità</label>
+						<input type="text" id="quantity" name="quantity" inputmode="numeric" placeholder="illimitata">
+					</div>
+				</div>
+				<label for="status">Pubblicazione</label>
+				<select id="status" name="status">
+					<option value="draft">Salva come bozza</option>
+					<option value="publish">Pubblica subito</option>
+				</select>
+			</div>
+
+			<div class="progress" id="progress" hidden><span></span></div>
+			<button type="submit" id="btn-submit">Carica sul negozio</button>
+		</form>
+	</section>
+
+	<section id="view-articoli" hidden>
+		<div id="history"><p class="empty">Caricamento…</p></div>
+	</section>
+
+	<section id="view-altro" hidden>
+		<div class="card">
+			<p class="muted">Sei entrato come Mario.</p>
+			<a class="btn secondary" href="#">Apri la bacheca</a>
+			<a class="btn secondary" href="#">Esci</a>
+		</div>
+		<p class="hint">Per averla come app: apri il menu del browser e scegli «Aggiungi a schermata Home».</p>
+	</section>
+</main>
+
+<nav class="tabbar">
+	<a href="#carica" data-view="carica" class="active"><span class="ico" aria-hidden="true">＋</span>Carica</a>
+	<a href="#articoli" data-view="articoli"><span class="ico" aria-hidden="true">☰</span>Articoli</a>
+	<a href="#altro" data-view="altro"><span class="ico" aria-hidden="true">⚙</span>Altro</a>
+</nav>
+
+<script>window.WP_EASY_DATA = {"root":"/wp-json/wp-easy/v1","nonce":"prova","site":"negoziodiprova.it","user":"Mario","canPublish":true,"status":"draft","maxPhotos":8,"maxSide":1600,"quality":0.82,"currency":"€","adminUrl":"#","logoutUrl":"#","i18n":{"cover":"Copertina","photoAlt":"Foto %d","removePhoto":"Togli la foto %d","optimising":"Alleggerimento delle foto…","tooManyPhotos":"Hai già %d foto: togline una per aggiungerne un'altra.","photoSummary":"%1$d foto: invio %2$s invece di %3$s.","submit":"Carica sul negozio","sending":"Invio… %d%%","creating":"Creazione dell'articolo…","missingFields":"Servono il titolo e il prezzo.","published":"Articolo pubblicato sul negozio.","drafted":"Articolo salvato come bozza.","openOnSite":"Apri sul sito","uploadFailed":"Invio non riuscito (%d).","connectionLost":"La connessione è caduta durante l'invio.","loading":"Caricamento…","noProducts":"Non hai ancora caricato nessun articolo.","historyFailed":"Non è stato possibile leggere i tuoi caricamenti.","pieces":"%d pz","statePublished":"pubblicato","stateDraft":"bozza","titleUpload":"Nuovo articolo","titleHistory":"Articoli caricati","titleMore":"Altro","photoError":"«%1$s»: %2$s","unreadable":"immagine illeggibile"}};</script>
+<script>
+	// Caricato a mano con una versione sempre diversa: con <script src="assets/app.js">
+	// il browser tiene la copia in cache e si finisce per provare il file vecchio
+	// credendo di provare quello appena scritto. Nel plugin vero il problema non
+	// esiste: templates/screen.php aggiunge ?ver= con la versione del plugin.
+	document.body.appendChild( Object.assign( document.createElement( 'script' ), {
+		src: 'assets/app.js?v=' + Date.now()
+	} ) );
+</script>
+</body>
+</html>

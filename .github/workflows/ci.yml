@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# QUESTO PLUGIN NON HA PROVE AUTOMATICHE, e questa CI non finge che ne abbia.
+#
+# Fa quello che si puo' fare senza: controlla che ogni file si compili su OGNI
+# versione di PHP dichiarata, che le due versioni scritte in giro siano lo
+# stesso numero, e che il pacchetto non porti roba che non deve uscire di casa.
+#
+# Non e' poco. Il 16/08/2026 lo stesso controllo su OxyProfit ha trovato un
+# costrutto che vuole PHP 8.2 in un plugin che dichiarava 8.1: su quei siti non
+# partiva, e nessuna delle sue 422 prove unitarie l'aveva visto in mesi, perche'
+# non caricavano quei file. Qui la soglia dichiarata e' 7.4, che e' la piu'
+# vecchia della famiglia e la piu' facile da rompere senza accorgersene
+# scrivendo su PHP 8.
+
+jobs:
+  syntax:
+    name: Ogni file si compila, PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      - name: php -l su ogni file
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+  header:
+    name: L'intestazione dice la verita'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # Quella dell'intestazione e' la versione che WordPress mostra e con cui
+      # decide se c'e' un aggiornamento; quella del readme e' la versione che
+      # wordpress.org pubblica. Due numeri diversi sono un aggiornamento che non
+      # parte, e nessuno se ne accorge finche' non lo aspetta.
+      - name: La versione e' la stessa nell'intestazione e nel readme
+        run: |
+          PLUGIN=$(grep -m1 -E '^ \* Version:' oxyeasy-mobile-product-upload.php \
+            | sed 's/.*Version: *//' | tr -d ' \r')
+          README=$(grep -m1 '^Stable tag:' readme.txt \
+            | sed 's/.*Stable tag: *//' | tr -d ' \r')
+
+          echo "intestazione: ${PLUGIN}"
+          echo "readme:       ${README}"
+
+          if [ -z "$PLUGIN" ] || [ "$PLUGIN" != "$README" ]; then
+            echo "le due versioni non coincidono" >&2
+            exit 1
+          fi
+
+  package:
+    name: Il pacchetto distribuibile
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Contiene quello che deve, e niente che non deve
+        run: |
+          git archive --format=tar --prefix=oxyeasy-mobile-product-upload/ HEAD \
+            | tar -x -C "${RUNNER_TEMP}"
+
+          cd "${RUNNER_TEMP}/oxyeasy-mobile-product-upload"
+
+          for f in oxyeasy-mobile-product-upload.php readme.txt uninstall.php includes templates; do
+            if [ ! -e "$f" ]; then
+              echo "manca dal pacchetto: $f" >&2
+              exit 1
+            fi
+          done
+
+          # Le immagini della scheda di wordpress.org si caricano a parte, non
+          # dentro il plugin: dentro sono solo peso che ogni cliente scarica.
+          for f in README.md docs build.ps1 dev-mock.html wporg-assets .github; do
+            if [ -e "$f" ]; then
+              echo "non doveva uscire di casa: $f" >&2
+              exit 1
+            fi
+          done
+
+          NASCOSTI=$(find . -name '.*' -not -name '.' -not -name '..' | head -5)
+
+          if [ -n "$NASCOSTI" ]; then
+            echo "file nascosti nel pacchetto:" >&2
+            echo "$NASCOSTI" >&2
+            exit 1
+          fi
+
+          echo "il pacchetto e' a posto"

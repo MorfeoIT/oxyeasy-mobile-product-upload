@@ -1,0 +1,387 @@
+# Traduzione German di WP Easy.
+# Copyright (C) 2026 Oxysoft
+# This file is distributed under the same license as the WP Easy plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: WP Easy 1.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/MorfeoIT/wp-easy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de_DE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: wp-easy build\n"
+
+#. Plugin Name of the plugin
+#: oxyeasy-mobile-product-upload.php
+#: includes/class-wp-easy-settings.php:48
+#: includes/class-wp-easy-settings.php:112
+msgid "OxyEasy Mobile Product Upload"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: oxyeasy-mobile-product-upload.php
+msgid "https://appstore3000.com/"
+msgstr ""
+
+#. Description of the plugin
+#: oxyeasy-mobile-product-upload.php
+msgid "Add products to WooCommerce from your phone: one screen, photos shrunk before they are sent, no dashboard."
+msgstr "Produkte vom Handy aus in WooCommerce anlegen: ein einziger Bildschirm, Fotos werden vor dem Senden verkleinert, kein Dashboard."
+
+#. Author of the plugin
+#: oxyeasy-mobile-product-upload.php
+msgid "Oxysoft"
+msgstr ""
+
+#. Author URI of the plugin
+#: oxyeasy-mobile-product-upload.php
+msgid "https://www.oxysoft.it"
+msgstr ""
+
+#: includes/class-wp-easy-rest.php:55
+msgid "You are not allowed to add products."
+msgstr "Du darfst keine Produkte anlegen."
+
+#: includes/class-wp-easy-rest.php:118
+msgid "WooCommerce is not active on this site."
+msgstr "WooCommerce ist auf dieser Website nicht aktiv."
+
+#: includes/class-wp-easy-rest.php:130
+msgid "The title is required."
+msgstr "Der Titel ist erforderlich."
+
+#: includes/class-wp-easy-rest.php:135
+msgid "The price is not valid."
+msgstr "Der Preis ist ungültig."
+
+#: includes/class-wp-easy-rest.php:189
+msgid "The product could not be saved."
+msgstr "Das Produkt konnte nicht gespeichert werden."
+
+#: includes/class-wp-easy-rest.php:301
+msgid "One of the files is not an image."
+msgstr "Eine der Dateien ist kein Bild."
+
+#. translators: %s: WordPress error message.
+#: includes/class-wp-easy-rest.php:319
+#, php-format
+msgid "The photo could not be uploaded: %s"
+msgstr "Das Foto konnte nicht hochgeladen werden: %s"
+
+#: includes/class-wp-easy-screen.php:79
+msgid "Your account is not allowed to add products to this shop."
+msgstr "Dein Konto darf in diesem Shop keine Produkte anlegen."
+
+#: includes/class-wp-easy-screen.php:80
+msgid "Access denied"
+msgstr "Zugriff verweigert"
+
+#: includes/class-wp-easy-screen.php:87
+msgid "WooCommerce is not active on this site, so there is nowhere to create products."
+msgstr "WooCommerce ist auf dieser Website nicht aktiv – es gibt also nichts, worin Produkte angelegt werden könnten."
+
+#: includes/class-wp-easy-screen.php:88
+msgid "WooCommerce missing"
+msgstr "WooCommerce fehlt"
+
+#: includes/class-wp-easy-screen.php:147
+msgid "Cover"
+msgstr "Titelbild"
+
+#. translators: %d: position of the photo in the list.
+#: includes/class-wp-easy-screen.php:149
+#, php-format
+msgid "Photo %d"
+msgstr "Foto %d"
+
+#. translators: %d: position of the photo in the list.
+#: includes/class-wp-easy-screen.php:151
+#, php-format
+msgid "Remove photo %d"
+msgstr "Foto %d entfernen"
+
+#: includes/class-wp-easy-screen.php:152
+msgid "Shrinking the photos…"
+msgstr "Fotos werden verkleinert…"
+
+#. translators: %d: maximum number of photos allowed per product.
+#: includes/class-wp-easy-screen.php:154
+#, php-format
+msgid "You already have %d photos: remove one to add another."
+msgstr "Du hast bereits %d Fotos: entferne eines, um ein weiteres hinzuzufügen."
+
+#. translators: 1: number of photos, 2: size being sent, 3: original size.
+#: includes/class-wp-easy-screen.php:156
+#, php-format
+msgid "%1$d photos: sending %2$s instead of %3$s."
+msgstr "%1$d Fotos: es werden %2$s statt %3$s gesendet."
+
+#: includes/class-wp-easy-screen.php:157
+#: templates/screen.php:109
+msgid "Upload to the shop"
+msgstr "In den Shop hochladen"
+
+#. translators: %d: upload progress as a percentage.
+#: includes/class-wp-easy-screen.php:159
+#, php-format
+msgid "Sending… %d%%"
+msgstr "Senden… %d%%"
+
+#: includes/class-wp-easy-screen.php:160
+msgid "Creating the product…"
+msgstr "Produkt wird angelegt…"
+
+#: includes/class-wp-easy-screen.php:161
+msgid "Title and price are required."
+msgstr "Titel und Preis werden benötigt."
+
+#: includes/class-wp-easy-screen.php:162
+msgid "Product published to the shop."
+msgstr "Produkt im Shop veröffentlicht."
+
+#: includes/class-wp-easy-screen.php:163
+msgid "Product saved as a draft."
+msgstr "Produkt als Entwurf gespeichert."
+
+#: includes/class-wp-easy-screen.php:164
+msgid "Open on the site"
+msgstr "Auf der Website öffnen"
+
+#. translators: %d: HTTP status code returned by the server.
+#: includes/class-wp-easy-screen.php:166
+#, php-format
+msgid "Upload failed (%d)."
+msgstr "Senden fehlgeschlagen (%d)."
+
+#: includes/class-wp-easy-screen.php:167
+msgid "The connection dropped while sending."
+msgstr "Die Verbindung ist beim Senden abgebrochen."
+
+#: includes/class-wp-easy-screen.php:168
+#: templates/screen.php:114
+msgid "Loading…"
+msgstr "Wird geladen…"
+
+#: includes/class-wp-easy-screen.php:169
+msgid "You have not added any products yet."
+msgstr "Du hast noch keine Produkte angelegt."
+
+#: includes/class-wp-easy-screen.php:170
+msgid "Your uploads could not be loaded."
+msgstr "Deine Uploads konnten nicht geladen werden."
+
+#. translators: %d: number of items in stock.
+#: includes/class-wp-easy-screen.php:172
+#, php-format
+msgid "%d pcs"
+msgstr "%d Stk."
+
+#: includes/class-wp-easy-screen.php:173
+msgid "published"
+msgstr "veröffentlicht"
+
+#: includes/class-wp-easy-screen.php:174
+msgid "draft"
+msgstr "Entwurf"
+
+#: includes/class-wp-easy-screen.php:175
+#: templates/screen.php:42
+msgid "New product"
+msgstr "Neues Produkt"
+
+#: includes/class-wp-easy-screen.php:176
+msgid "Products added"
+msgstr "Angelegte Produkte"
+
+#: includes/class-wp-easy-screen.php:177
+#: templates/screen.php:133
+msgid "More"
+msgstr "Mehr"
+
+#. translators: 1: photo file name, 2: reason it could not be used.
+#: includes/class-wp-easy-screen.php:179
+#, php-format
+msgid "“%1$s”: %2$s"
+msgstr "„%1$s“: %2$s"
+
+#: includes/class-wp-easy-screen.php:180
+msgid "the image cannot be read"
+msgstr "das Bild ist nicht lesbar"
+
+#: includes/class-wp-easy-screen.php:216
+#: includes/class-wp-easy-settings.php:49
+#: includes/class-wp-easy.php:166
+#: templates/screen.php:22
+msgid "OxyEasy"
+msgstr ""
+
+#: includes/class-wp-easy-screen.php:217
+#: templates/screen.php:131
+msgid "Upload"
+msgstr "Hochladen"
+
+#: includes/class-wp-easy-screen.php:218
+msgid "Add products to the shop from your phone."
+msgstr "Produkte vom Handy aus in den Shop stellen."
+
+#: includes/class-wp-easy-settings.php:39
+#: includes/class-wp-easy-settings.php:40
+msgid "Add a product"
+msgstr "Produkt anlegen"
+
+#: includes/class-wp-easy-settings.php:115
+msgid "The upload screen lives here:"
+msgstr "Der Upload-Bildschirm liegt hier:"
+
+#: includes/class-wp-easy-settings.php:119
+msgid "Open it on your phone and add it to the home screen: from there it behaves like an app. Anyone who can manage products can use it."
+msgstr "Öffne ihn auf dem Handy und lege ihn auf den Startbildschirm: von dort verhält er sich wie eine App. Nutzen kann ihn, wer Produkte verwalten darf."
+
+#: includes/class-wp-easy-settings.php:127
+msgid "Screen address"
+msgstr "Adresse des Bildschirms"
+
+#: includes/class-wp-easy-settings.php:133
+msgid "It must differ from the addresses of pages that already exist."
+msgstr "Sie muss sich von den Adressen bereits vorhandener Seiten unterscheiden."
+
+#: includes/class-wp-easy-settings.php:137
+msgid "How to save products"
+msgstr "Wie Produkte gespeichert werden"
+
+#: includes/class-wp-easy-settings.php:141
+msgid "As drafts (someone else publishes them)"
+msgstr "Als Entwurf (jemand anderes veröffentlicht sie)"
+
+#: includes/class-wp-easy-settings.php:144
+msgid "Published to the shop straight away"
+msgstr "Sofort im Shop veröffentlicht"
+
+#: includes/class-wp-easy-settings.php:147
+msgid "This is only the starting choice: whoever uploads can change it each time, if they are allowed to publish."
+msgstr "Das ist nur die Voreinstellung: wer hochlädt, kann sie jedes Mal ändern, sofern er veröffentlichen darf."
+
+#: includes/class-wp-easy-settings.php:151
+msgid "Photos per product"
+msgstr "Fotos pro Produkt"
+
+#: includes/class-wp-easy-settings.php:158
+msgid "Photo quality"
+msgstr "Fotoqualität"
+
+#: includes/class-wp-easy-settings.php:161
+msgid "Long side"
+msgstr "Lange Seite"
+
+#: includes/class-wp-easy-settings.php:167
+msgid "Compression"
+msgstr "Komprimierung"
+
+#: includes/class-wp-easy-settings.php:172
+msgid "Photos are shrunk and compressed by the phone before they are sent: at 1600 px and 82% a 5 MB shot leaves as roughly 300 KB. Raising these values means longer waits on a mobile connection."
+msgstr "Das Handy verkleinert und komprimiert die Fotos vor dem Senden: mit 1600 px und 82 % geht eine 5-MB-Aufnahme mit etwa 300 KB raus. Höhere Werte bedeuten längere Wartezeiten im Mobilfunknetz."
+
+#: includes/class-wp-easy.php:148
+msgid "OxyEasy Mobile Product Upload needs WooCommerce to be active in order to create products."
+msgstr "OxyEasy Mobile Product Upload braucht ein aktives WooCommerce, um Produkte anzulegen."
+
+#: includes/class-wp-easy.php:168
+msgid "Open the upload screen for the phone"
+msgstr "Den Upload-Bildschirm fürs Handy öffnen"
+
+#: includes/class-wp-easy.php:181
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: includes/class-wp-easy.php:182
+msgid "Open the upload screen"
+msgstr "Den Upload-Bildschirm öffnen"
+
+#. translators: %s: site name.
+#: templates/screen.php:37
+#, php-format
+msgid "OxyEasy — %s"
+msgstr "OxyEasy — %s"
+
+#: templates/screen.php:53
+msgid "Photos"
+msgstr "Fotos"
+
+#: templates/screen.php:54
+msgid "The first photo is the cover. They are shrunk on the phone before they are sent."
+msgstr "Das erste Foto ist das Titelbild. Sie werden vor dem Senden auf dem Handy verkleinert."
+
+#: templates/screen.php:59
+msgid "Take a photo"
+msgstr "Foto aufnehmen"
+
+#: templates/screen.php:60
+msgid "From the gallery"
+msgstr "Aus der Galerie"
+
+#: templates/screen.php:69
+msgid "Title"
+msgstr "Titel"
+
+#: templates/screen.php:72
+msgid "Description"
+msgstr "Beschreibung"
+
+#. translators: %s: currency symbol.
+#: templates/screen.php:77
+#, php-format
+msgid "Price (%s)"
+msgstr "Preis (%s)"
+
+#. translators: %s: currency symbol.
+#: templates/screen.php:78
+msgid "0.00"
+msgstr "0,00"
+
+#: templates/screen.php:81
+msgid "Quantity"
+msgstr "Menge"
+
+#: templates/screen.php:82
+msgid "unlimited"
+msgstr "unbegrenzt"
+
+#: templates/screen.php:87
+msgid "Publishing"
+msgstr "Veröffentlichung"
+
+#: templates/screen.php:89
+msgid "Save as a draft"
+msgstr "Als Entwurf speichern"
+
+#: templates/screen.php:90
+msgid "Publish straight away"
+msgstr "Sofort veröffentlichen"
+
+#: templates/screen.php:94
+msgid "Your products are saved as drafts: whoever runs the shop publishes them."
+msgstr "Deine Produkte werden als Entwurf gespeichert: veröffentlicht werden sie von der Shop-Leitung."
+
+#. translators: %s: user display name.
+#: templates/screen.php:119
+#, php-format
+msgid "Signed in as %s."
+msgstr "Angemeldet als %s."
+
+#. translators: %s: user display name.
+#: templates/screen.php:120
+msgid "Open the dashboard"
+msgstr "Dashboard öffnen"
+
+#: templates/screen.php:121
+msgid "Sign out"
+msgstr "Abmelden"
+
+#: templates/screen.php:124
+msgid "To keep it as an app: open the browser menu and choose “Add to Home Screen”."
+msgstr "Als App behalten: öffne das Browsermenü und wähle „Zum Startbildschirm hinzufügen“."
+
+#: templates/screen.php:132
+msgid "Products"
+msgstr "Produkte"
