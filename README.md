@@ -7,6 +7,12 @@ Serve a chi mette a catalogo roba tutti i giorni — usato, magazzino, banco del
 mercato — e a cui wp-admin su uno schermo da 6 pollici fa perdere più tempo di
 quanto ne faccia risparmiare.
 
+*Add WooCommerce products from your phone: one screen, photos shrunk before upload.*
+
+<img src="wporg-assets/screenshot-1.jpg" alt="La schermata di caricamento sul telefono: foto, titolo, prezzo, quantità e un pulsante" width="360">
+
+Zip da installare: [Releases](https://github.com/MorfeoIT/oxyeasy-mobile-product-upload/releases/latest). WordPress 6.0+, WooCommerce, PHP 7.4+.
+
 ## Installazione
 
 Costruisci lo zip e installalo da **Plugin → Aggiungi nuovo → Carica plugin**:
