@@ -289,7 +289,7 @@
 			form.append( 'photos[]', photo.blob, photo.name );
 		} );
 
-		// Campi aggiunti dagli add-on con l'azione wp_easy_form_fields: chi li
+		// Campi aggiunti dagli add-on con l'azione oxyeasy_form_fields: chi li
 		// stampa marca l'elemento con data-wp-easy-field="nome" e finiscono
 		// nell'invio senza che questo file sappia cosa sono.
 		Array.prototype.forEach.call(

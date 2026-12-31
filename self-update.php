@@ -150,7 +150,7 @@ function manifest_url(): string {
 	 *
 	 * @param string $url The address of the JSON manifest.
 	 */
-	$url = apply_filters( 'wp_easy_self_update_manifest', MANIFEST );
+	$url = apply_filters( 'oxyeasy_self_update_manifest', MANIFEST );
 
 	if ( ! is_string( $url ) || 0 !== strpos( $url, 'https://' ) ) {
 		return MANIFEST;
@@ -177,7 +177,7 @@ function installed_version(): string {
  * @return array<string, string>|null
  */
 function manifest( bool $fresh = false ): ?array {
-	$kept = get_transient( 'wp_easy_self_update' );
+	$kept = get_transient( 'oxyeasy_self_update' );
 
 	if ( ! $fresh && is_array( $kept ) && isset( $kept['url'] ) && manifest_url() === $kept['url'] ) {
 		return isset( $kept['data'] ) && is_array( $kept['data'] ) ? $kept['data'] : null;
@@ -188,7 +188,7 @@ function manifest( bool $fresh = false ): ?array {
 	// "No answer" is kept too, for a shorter time, or a product site that is
 	// down would be asked again on every pass.
 	set_transient(
-		'wp_easy_self_update',
+		'oxyeasy_self_update',
 		array(
 			'url'  => manifest_url(),
 			'data' => $data,
@@ -404,7 +404,7 @@ function download( $reply, $package, $upgrader = null, $hook_extra = array() ) {
 
 	if ( null === $new ) {
 		return new \WP_Error(
-			'wp_easy_self_update_unverified',
+			'oxyeasy_self_update_unverified',
 			__( 'The update could not be checked against the published checksum, so it was not installed. Try again later.', 'oxyeasy-mobile-product-upload' )
 		);
 	}
@@ -439,7 +439,7 @@ function download( $reply, $package, $upgrader = null, $hook_extra = array() ) {
 		wp_delete_file( $file );
 
 		return new \WP_Error(
-			'wp_easy_self_update_checksum',
+			'oxyeasy_self_update_checksum',
 			__( 'The update package does not match its published checksum, so it was not installed. Try again later; if it happens again, download the plugin from oxywp.com.', 'oxyeasy-mobile-product-upload' )
 		);
 	}
@@ -453,5 +453,5 @@ function download( $reply, $package, $upgrader = null, $hook_extra = array() ) {
  * @return void
  */
 function forget(): void {
-	delete_transient( 'wp_easy_self_update' );
+	delete_transient( 'oxyeasy_self_update' );
 }

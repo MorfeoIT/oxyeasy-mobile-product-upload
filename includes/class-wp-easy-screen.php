@@ -130,7 +130,10 @@ class WP_Easy_Screen {
 		 *
 		 * @param array $data Dati della schermata.
 		 */
-		return apply_filters( 'wp_easy_app_data', $data );
+		$data = apply_filters( 'oxyeasy_app_data', $data );
+
+		// Il nome che aveva fino alla 1.5.1: vale ancora, segnalato come deprecato.
+		return apply_filters_deprecated( 'wp_easy_app_data', array( $data ), '1.5.2', 'oxyeasy_app_data' );
 	}
 
 	/**

@@ -117,18 +117,22 @@ aggancia qui. Questi sono i punti previsti perché non debba duplicare codice.
 
 | Gancio                       | Quando                | Serve a                                                        |
 | ---------------------------- | --------------------- | -------------------------------------------------------------- |
-| `wp_easy_capability`         | filtro                | Cambiare chi può caricare (default `edit_products`).            |
-| `wp_easy_publish_capability` | filtro                | Cambiare chi può pubblicare (default `publish_products`).       |
-| `wp_easy_app_data`           | filtro                | Aggiungere dati al JavaScript: elenchi, testi, articolo da modificare. |
-| `wp_easy_head`               | azione, in `<head>`   | Caricare fogli di stile propri (non c'è `wp_head()`).           |
-| `wp_easy_form_fields`        | azione, in fondo ai campi | Stampare campi propri nel modulo.                           |
-| `wp_easy_before_save`        | azione                | Toccare il prodotto prima del salvataggio (categorie, codice).  |
-| `wp_easy_product_created`    | azione                | Notifiche, registri, code di approvazione.                      |
-| `wp_easy_create_response`    | filtro                | Aggiungere dati alla risposta che torna alla schermata.         |
-| `wp_easy_history_items`      | filtro                | Cambiare cosa si vede nello storico.                            |
-| `wp_easy_footer`             | azione, fine pagina   | Stampare script propri (non c'è `wp_footer()`).                 |
+| `oxyeasy_capability`         | filtro                | Cambiare chi può caricare (default `edit_products`).            |
+| `oxyeasy_publish_capability` | filtro                | Cambiare chi può pubblicare (default `publish_products`).       |
+| `oxyeasy_app_data`           | filtro                | Aggiungere dati al JavaScript: elenchi, testi, articolo da modificare. |
+| `oxyeasy_head`               | azione, in `<head>`   | Caricare fogli di stile propri (non c'è `wp_head()`).           |
+| `oxyeasy_form_fields`        | azione, in fondo ai campi | Stampare campi propri nel modulo.                           |
+| `oxyeasy_before_save`        | azione                | Toccare il prodotto prima del salvataggio (categorie, codice).  |
+| `oxyeasy_product_created`    | azione                | Notifiche, registri, code di approvazione.                      |
+| `oxyeasy_create_response`    | filtro                | Aggiungere dati alla risposta che torna alla schermata.         |
+| `oxyeasy_history_items`      | filtro                | Cambiare cosa si vede nello storico.                            |
+| `oxyeasy_footer`             | azione, fine pagina   | Stampare script propri (non c'è `wp_footer()`).                 |
 
-Lato browser: un campo stampato da `wp_easy_form_fields` viene inviato **solo se
+Fino alla 1.5.1 questi ganci si chiamavano `wp_easy_*`. I nomi vecchi valgono
+ancora e WordPress li segnala come deprecati: il prefisso `wp_` è di WordPress,
+e un plugin non lo deve usare.
+
+Lato browser: un campo stampato da `oxyeasy_form_fields` viene inviato **solo se
 porta l'attributo** `data-wp-easy-field="nome"`; dopo un caricamento riuscito
 viene azzerato da solo. Sono disponibili tre eventi sul `document`:
 `wp-easy:created` (con la risposta del server), `wp-easy:reset` e

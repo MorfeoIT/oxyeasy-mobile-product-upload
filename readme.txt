@@ -4,7 +4,7 @@ Tags: woocommerce, mobile product upload, add products, product photos, inventor
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,7 +49,7 @@ generate, no secrets to store.
 = Who can add products? =
 
 Anyone with the `edit_products` capability: administrator and shop manager. Use
-the `wp_easy_capability` filter to hand it to a different role.
+the `oxyeasy_capability` filter to hand it to a different role.
 
 = The /carica address returns a 404 =
 
@@ -82,6 +82,9 @@ This plugin is not in the WordPress.org directory, so it asks the site it is dis
 oxywp.com is run by Oxysoft. Privacy policy: https://oxywp.com/privacy.html
 
 == Changelog ==
+
+= 1.5.2 =
+* For developers: the plugin's hooks are now called `oxyeasy_*` instead of `wp_easy_*`, because the `wp_` prefix belongs to WordPress itself. The old names still work, and WordPress reports them as deprecated when `WP_DEBUG` is on. Nothing changes for a shop that does not hook into the plugin, and OxyEasy Pro keeps working with either.
 
 = 1.5.1 =
 * Updates arrive on their own. This plugin is not in the WordPress.org directory, so until now a site was never told that a new version existed: from this one on WordPress shows it on the Plugins screen like any other update, and the package is checked against its published checksum before it is installed. "External services" below says exactly what is asked and how to switch it off.

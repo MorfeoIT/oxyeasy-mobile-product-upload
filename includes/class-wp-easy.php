@@ -101,12 +101,15 @@ class WP_Easy {
 	/**
 	 * Chi puo' usare OxyEasy: chi puo' gia' gestire i prodotti del negozio.
 	 *
-	 * Filtrabile con `wp_easy_capability` per assegnarla a un ruolo dedicato.
+	 * Filtrabile con `oxyeasy_capability` per assegnarla a un ruolo dedicato.
 	 *
 	 * @return string
 	 */
 	public static function capability() {
-		return apply_filters( 'wp_easy_capability', 'edit_products' );
+		$capability = apply_filters( 'oxyeasy_capability', 'edit_products' );
+
+		// Il nome che aveva fino alla 1.5.1: vale ancora, segnalato come deprecato.
+		return apply_filters_deprecated( 'wp_easy_capability', array( $capability ), '1.5.2', 'oxyeasy_capability' );
 	}
 
 	/**
@@ -124,7 +127,12 @@ class WP_Easy {
 	 * @return bool
 	 */
 	public static function user_can_publish() {
-		return current_user_can( apply_filters( 'wp_easy_publish_capability', 'publish_products' ) );
+		$capability = apply_filters( 'oxyeasy_publish_capability', 'publish_products' );
+
+		// Il nome che aveva fino alla 1.5.1: vale ancora, segnalato come deprecato.
+		$capability = apply_filters_deprecated( 'wp_easy_publish_capability', array( $capability ), '1.5.2', 'oxyeasy_publish_capability' );
+
+		return current_user_can( $capability );
 	}
 
 	/**

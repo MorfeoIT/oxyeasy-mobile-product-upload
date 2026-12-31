@@ -32,7 +32,10 @@ defined( 'ABSPATH' ) || exit;
 	 * Dentro <head> della schermata: qui gli add-on aggiungono i loro fogli di
 	 * stile. Il tema del sito non viene caricato, quindi non esiste wp_head().
 	 */
-	do_action( 'wp_easy_head' );
+	do_action( 'oxyeasy_head' );
+
+	// Il nome che aveva fino alla 1.5.1: vale ancora, segnalato come deprecato.
+	do_action_deprecated( 'wp_easy_head', array(), '1.5.2', 'oxyeasy_head' );
 	?>
 	<title><?php echo esc_html( sprintf( /* translators: %s: site name. */ __( 'OxyEasy — %s', 'oxyeasy-mobile-product-upload' ), get_bloginfo( 'name' ) ) ); ?></title>
 </head>
@@ -100,7 +103,10 @@ defined( 'ABSPATH' ) || exit;
 				 * loro (categoria, codice, altro). Quello che stampano viene
 				 * inviato con il resto del modulo.
 				 */
-				do_action( 'wp_easy_form_fields' );
+				do_action( 'oxyeasy_form_fields' );
+
+				// Il nome che aveva fino alla 1.5.1: vale ancora, segnalato come deprecato.
+				do_action_deprecated( 'wp_easy_form_fields', array(), '1.5.2', 'oxyeasy_form_fields' );
 				?>
 			</div>
 
@@ -143,7 +149,10 @@ wp_print_scripts( 'wp-easy' );
  * proprio, con wp_print_scripts( 'loro-handle' ). Serve perche' questa pagina
  * non chiama wp_footer() e quindi la coda di WordPress non viene stampata.
  */
-do_action( 'wp_easy_footer' );
+do_action( 'oxyeasy_footer' );
+
+// Il nome che aveva fino alla 1.5.1: vale ancora, segnalato come deprecato.
+do_action_deprecated( 'wp_easy_footer', array(), '1.5.2', 'oxyeasy_footer' );
 ?>
 </body>
 </html>

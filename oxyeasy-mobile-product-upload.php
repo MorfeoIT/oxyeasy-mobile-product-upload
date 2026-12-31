@@ -4,7 +4,7 @@
  * Plugin URI:        https://oxywp.com/plugins/oxyeasy-mobile-product-upload/
  * Update URI:        https://oxywp.com/plugins/oxyeasy-mobile-product-upload/
  * Description:       Add products to WooCommerce from your phone: one screen, photos shrunk before they are sent, no dashboard.
- * Version:           1.5.1
+ * Version:           1.5.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -30,7 +30,7 @@ if ( is_readable( __DIR__ . '/self-update.php' ) ) {
 	\OxyEasy\SelfUpdate\register();
 }
 
-define( 'WP_EASY_VERSION', '1.5.1' );
+define( 'WP_EASY_VERSION', '1.5.2' );
 define( 'WP_EASY_FILE', __FILE__ );
 define( 'WP_EASY_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WP_EASY_URL', plugin_dir_url( __FILE__ ) );
@@ -46,28 +46,28 @@ require_once WP_EASY_DIR . 'includes/class-wp-easy-rest.php';
  * Va agganciato a `init` e non prima: da WordPress 6.7 chiamarlo troppo presto
  * fa comparire l'avviso «Translation loading was triggered too early».
  */
-function wp_easy_load_textdomain() {
+function oxyeasy_load_textdomain() {
 	load_plugin_textdomain( 'oxyeasy-mobile-product-upload', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }
-add_action( 'init', 'wp_easy_load_textdomain' );
+add_action( 'init', 'oxyeasy_load_textdomain' );
 
 /**
  * Le regole di riscrittura vengono registrate all'attivazione e poi svuotate,
  * altrimenti /carica risponde 404 finche' non si salvano i permalink a mano.
  */
-function wp_easy_activate() {
+function oxyeasy_activate() {
 	WP_Easy_Screen::add_rewrite_rules();
 	flush_rewrite_rules();
 }
-register_activation_hook( __FILE__, 'wp_easy_activate' );
+register_activation_hook( __FILE__, 'oxyeasy_activate' );
 
 /**
  * Alla disattivazione le regole vanno tolte, sennò l'indirizzo resta
  * agganciato a un plugin che non c'e' piu'.
  */
-function wp_easy_deactivate() {
+function oxyeasy_deactivate() {
 	flush_rewrite_rules();
 }
-register_deactivation_hook( __FILE__, 'wp_easy_deactivate' );
+register_deactivation_hook( __FILE__, 'oxyeasy_deactivate' );
 
 WP_Easy::instance();

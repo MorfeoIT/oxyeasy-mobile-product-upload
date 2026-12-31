@@ -102,7 +102,12 @@ class WP_Easy_Rest {
 		 *
 		 * @param array $items Righe pronte per la schermata.
 		 */
-		return rest_ensure_response( apply_filters( 'wp_easy_history_items', $items ) );
+		$items = apply_filters( 'oxyeasy_history_items', $items );
+
+		// Il nome che aveva fino alla 1.5.1: vale ancora, segnalato come deprecato.
+		$items = apply_filters_deprecated( 'wp_easy_history_items', array( $items ), '1.5.2', 'oxyeasy_history_items' );
+
+		return rest_ensure_response( $items );
 	}
 
 	/**
@@ -180,7 +185,10 @@ class WP_Easy_Rest {
 		 * @param WC_Product_Simple $product Prodotto non ancora salvato.
 		 * @param WP_REST_Request   $request Richiesta in arrivo dalla schermata.
 		 */
-		do_action( 'wp_easy_before_save', $product, $request );
+		do_action( 'oxyeasy_before_save', $product, $request );
+
+		// Il nome che aveva fino alla 1.5.1: vale ancora, segnalato come deprecato.
+		do_action_deprecated( 'wp_easy_before_save', array( $product, $request ), '1.5.2', 'oxyeasy_before_save' );
 
 		$product_id = $product->save();
 		if ( ! $product_id ) {
@@ -217,7 +225,10 @@ class WP_Easy_Rest {
 		 * @param int             $product_id Articolo appena creato.
 		 * @param WP_REST_Request $request    Richiesta in arrivo dalla schermata.
 		 */
-		do_action( 'wp_easy_product_created', $product_id, $request );
+		do_action( 'oxyeasy_product_created', $product_id, $request );
+
+		// Il nome che aveva fino alla 1.5.1: vale ancora, segnalato come deprecato.
+		do_action_deprecated( 'wp_easy_product_created', array( $product_id, $request ), '1.5.2', 'oxyeasy_product_created' );
 
 		$response = array(
 			'id'        => $product_id,
@@ -234,7 +245,12 @@ class WP_Easy_Rest {
 		 * @param int             $product_id Articolo creato.
 		 * @param WP_REST_Request $request    Richiesta.
 		 */
-		return rest_ensure_response( apply_filters( 'wp_easy_create_response', $response, $product_id, $request ) );
+		$response = apply_filters( 'oxyeasy_create_response', $response, $product_id, $request );
+
+		// Il nome che aveva fino alla 1.5.1: vale ancora, segnalato come deprecato.
+		$response = apply_filters_deprecated( 'wp_easy_create_response', array( $response, $product_id, $request ), '1.5.2', 'oxyeasy_create_response' );
+
+		return rest_ensure_response( $response );
 	}
 
 	/**

@@ -15,4 +15,7 @@ delete_option( 'rewrite_rules' );
 
 // Quello che il controllo degli aggiornamenti ricorda dell'ultima risposta
 // del sito del prodotto. Scade da solo; qui si toglie per non lasciare niente.
+delete_transient( 'oxyeasy_self_update' );
+
+// Lo stesso, col nome che aveva nella 1.5.1.
 delete_transient( 'wp_easy_self_update' );
