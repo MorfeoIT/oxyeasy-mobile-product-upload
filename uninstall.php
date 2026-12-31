@@ -12,3 +12,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 delete_option( 'wp_easy_options' );
 delete_option( 'rewrite_rules' );
+
+// Quello che il controllo degli aggiornamenti ricorda dell'ultima risposta
+// del sito del prodotto. Scade da solo; qui si toglie per non lasciare niente.
+delete_transient( 'wp_easy_self_update' );
