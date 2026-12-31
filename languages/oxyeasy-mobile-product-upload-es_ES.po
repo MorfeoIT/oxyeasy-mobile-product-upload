@@ -385,3 +385,11 @@ msgstr "Para tenerla como app: abre el menú del navegador y elige «Añadir a p
 #: templates/screen.php:132
 msgid "Products"
 msgstr "Productos"
+
+#: self-update.php
+msgid "The update could not be checked against the published checksum, so it was not installed. Try again later."
+msgstr "No se ha podido comprobar la actualización con la suma de verificación publicada, así que no se ha instalado. Inténtalo de nuevo más tarde."
+
+#: self-update.php
+msgid "The update package does not match its published checksum, so it was not installed. Try again later; if it happens again, download the plugin from oxywp.com."
+msgstr "El paquete de la actualización no coincide con la suma de verificación publicada, así que no se ha instalado. Inténtalo de nuevo más tarde; si vuelve a ocurrir, descarga el plugin desde oxywp.com."

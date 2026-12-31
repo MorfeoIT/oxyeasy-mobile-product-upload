@@ -2,8 +2,9 @@
 /**
  * Plugin Name:       OxyEasy Mobile Product Upload
  * Plugin URI:        https://oxywp.com/plugins/oxyeasy-mobile-product-upload/
+ * Update URI:        https://oxywp.com/plugins/oxyeasy-mobile-product-upload/
  * Description:       Add products to WooCommerce from your phone: one screen, photos shrunk before they are sent, no dashboard.
- * Version:           1.5.0
+ * Version:           1.5.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -19,7 +20,17 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WP_EASY_VERSION', '1.5.0' );
+// Updates come from the product site, because this plugin is not in the
+// WordPress.org directory. The file is left out of a build made for the
+// directory, where updating from anywhere else is not allowed. It is loaded
+// before everything else and whatever the requirements below say: a site
+// this version cannot run on is exactly the one that needs the next.
+if ( is_readable( __DIR__ . '/self-update.php' ) ) {
+	require_once __DIR__ . '/self-update.php';
+	\OxyEasy\SelfUpdate\register();
+}
+
+define( 'WP_EASY_VERSION', '1.5.1' );
 define( 'WP_EASY_FILE', __FILE__ );
 define( 'WP_EASY_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WP_EASY_URL', plugin_dir_url( __FILE__ ) );

@@ -87,7 +87,7 @@ jobs:
 
           cd "${RUNNER_TEMP}/oxyeasy-mobile-product-upload"
 
-          for f in oxyeasy-mobile-product-upload.php readme.txt uninstall.php includes templates; do
+          for f in oxyeasy-mobile-product-upload.php self-update.php readme.txt uninstall.php includes templates; do
             if [ ! -e "$f" ]; then
               echo "manca dal pacchetto: $f" >&2
               exit 1

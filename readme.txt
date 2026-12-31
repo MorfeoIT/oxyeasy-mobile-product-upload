@@ -2,9 +2,9 @@
 Contributors: oxysoft
 Tags: woocommerce, mobile product upload, add products, product photos, inventory
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,7 +71,21 @@ English (source), Italian, Spanish, French, German and Brazilian Portuguese. The
 1. The upload screen on the phone: photos, title, price, quantity, and one button.
 2. The settings, under WooCommerce: the screen address, whether products start as drafts, and how much the photos are shrunk.
 
+== External services ==
+
+This plugin is not in the WordPress.org directory, so it asks the site it is distributed from, oxywp.com, whether a newer version exists.
+
+* What is requested: one small file, https://oxywp.com/downloads/oxyeasy-mobile-product-upload.json, when WordPress checks for updates (about twice a day) and when you open the Updates screen. When you choose to update, the new package is downloaded from the same site and compared with its published checksum before it is installed.
+* What is sent: the plugin's name and version, in the User-Agent of the request. Nothing about your site: no address, no email, no usage data. As with any request, the server sees the IP address it comes from.
+* How to switch it off: add `define( 'OXYWP_DISABLE_UPDATE_CHECKS', true );` to wp-config.php. The plugin then asks nothing at all, and new versions are installed by hand.
+
+oxywp.com is run by Oxysoft. Privacy policy: https://oxywp.com/privacy.html
+
 == Changelog ==
+
+= 1.5.1 =
+* Updates arrive on their own. This plugin is not in the WordPress.org directory, so until now a site was never told that a new version existed: from this one on WordPress shows it on the Plugins screen like any other update, and the package is checked against its published checksum before it is installed. "External services" below says exactly what is asked and how to switch it off.
+* Tested with WordPress 7.2 and WooCommerce 11.4.
 
 = 1.5.0 =
 * Renamed to OxyEasy Mobile Product Upload, so the plugin sits with the rest of the Oxy family. Same plugin: your settings and your products are untouched.

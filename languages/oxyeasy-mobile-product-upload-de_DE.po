@@ -385,3 +385,11 @@ msgstr "Als App behalten: öffne das Browsermenü und wähle „Zum Startbildsch
 #: templates/screen.php:132
 msgid "Products"
 msgstr "Produkte"
+
+#: self-update.php
+msgid "The update could not be checked against the published checksum, so it was not installed. Try again later."
+msgstr "Das Update konnte nicht mit der veröffentlichten Prüfsumme verglichen werden und wurde deshalb nicht installiert. Bitte später erneut versuchen."
+
+#: self-update.php
+msgid "The update package does not match its published checksum, so it was not installed. Try again later; if it happens again, download the plugin from oxywp.com."
+msgstr "Das Update-Paket stimmt nicht mit der veröffentlichten Prüfsumme überein und wurde deshalb nicht installiert. Bitte später erneut versuchen; tritt es wieder auf, das Plugin von oxywp.com herunterladen."
